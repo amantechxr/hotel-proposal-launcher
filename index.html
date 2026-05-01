@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hotel Proposal — Gmail Drafts</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 24px 60px;
+    color: #1f1f1f;
+    line-height: 1.5;
+    background: #fafafa;
+  }
+  h1 { font-size: 24px; margin-bottom: 6px; }
+  p.sub { color: #5f6368; margin-top: 0; margin-bottom: 28px; font-size: 14px; }
+  .btn-row { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .btn {
+    flex: 1; min-width: 260px;
+    padding: 18px 22px;
+    border: 1px solid #dadce0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #1a73e8; color: #fff; border-color: #1a73e8; box-shadow: 0 2px 6px rgba(26,115,232,0.25); }
+  .btn:hover .desc, .btn:hover .title { color: inherit; }
+  .btn .title { font-weight: 600; font-size: 16px; display: block; color: #1a73e8; }
+  .btn .desc { color: #5f6368; font-size: 13px; margin-top: 6px; display: block; }
+  .btn-restricted { border-color: #f4c7c3; background: #fef7f6; }
+  .btn-restricted:hover { background: #b3261e; border-color: #b3261e; box-shadow: 0 2px 6px rgba(179,38,30,0.25); }
+  .btn-restricted .title { color: #b3261e; }
+  .btn-restricted:hover .title, .btn-restricted:hover .desc, .btn-restricted:hover .warn-tag { color: #fff; }
+  .warn-tag { display: inline-block; margin-top: 10px; padding: 4px 10px; background: #fce8e6; color: #b3261e; border-radius: 12px; font-size: 12px; font-weight: 600; }
+  .steps { background: #fff; border: 1px solid #e8eaed; border-radius: 10px; padding: 16px 22px; font-size: 13px; color: #3c4043; margin-bottom: 24px; }
+  .steps b { color: #1f1f1f; }
+  .steps ol { margin: 8px 0 0 18px; padding: 0; }
+  .steps li { margin-bottom: 4px; }
+  .preview-wrap { background: #fff; border: 1px solid #e8eaed; border-radius: 10px; padding: 4px; margin-top: 24px; }
+  .preview-tabs { display: flex; gap: 0; border-bottom: 1px solid #e8eaed; padding: 4px 4px 0; }
+  .tab { padding: 10px 16px; cursor: pointer; font-size: 13px; color: #5f6368; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.active { color: #1a73e8; border-bottom-color: #1a73e8; font-weight: 500; }
+  .preview-body { padding: 24px 28px; max-height: 520px; overflow-y: auto; }
+  .toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #1f1f1f; color: #fff; padding: 12px 20px; border-radius: 8px;
+    font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    opacity: 0; transition: all 0.25s; pointer-events: none; z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  code { background: #f1f3f4; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Hotel Proposal — Gmail Drafts</h1>
+<p class="sub">Click a version below — the formatted body is copied to your clipboard and Gmail compose opens in a new tab (with <b>aman@techxr.co</b> and <b>prashant@techxr.co</b> in CC). Click into the email body and paste (<code>Cmd+V</code> / <code>Ctrl+V</code>). <b>Replace every <code>**[[ ... ]]**</code> placeholder before sending.</b></p>
+
+<div class="btn-row">
+  <button class="btn" onclick="copyAndOpen(0)">
+    <span class="title">Version 1 — Without Commercials</span>
+    <span class="desc">Mentions revenue-share; exact splits shared on request.</span>
+  </button>
+  <button class="btn btn-restricted" onclick="copyAndOpen(1)">
+    <span class="title">Version 2 — With Commercials</span>
+    <span class="desc">VR Shows 75 : 25 · Kits &amp; Merch 85 : 15</span>
+    <span class="warn-tag">⚠ Requires explicit approval from Aman Jain before sending</span>
+  </button>
+</div>
+
+<div class="steps">
+  <b>How to use:</b>
+  <ol>
+    <li>Click a version above. Gmail compose opens in a new tab.</li>
+    <li>In the Gmail compose window, click into the message body and press <code>Cmd+V</code> (Mac) or <code>Ctrl+V</code> (Windows).</li>
+    <li>Replace every <code>**[[Hotel Name]]**</code> and <code>**[[Mr./Ms. Last Name]]**</code> placeholder, add the recipient, then send.</li>
+  </ol>
+</div>
+
+<div class="preview-wrap">
+  <div class="preview-tabs">
+    <div class="tab active" data-tab="0" onclick="showPreview(0)">Preview: Version 1</div>
+    <div class="tab" data-tab="1" onclick="showPreview(1)">Preview: Version 2</div>
+  </div>
+  <div class="preview-body" id="preview"></div>
+</div>
+
+<div class="toast" id="toast">Copied — paste (Cmd+V) into Gmail compose body</div>
+
+<script>
+const subject = "Proposal: Zero-CapEx Immersive Darshan Amenity for **[[Hotel Name]]**";
+
+const opening = `
+<p>Dear **[[Mr./Ms. Last Name]]**,</p>
+
+<p>I hope this email finds you well.</p>
+
+<p>We propose offering a unique <b>Virtual Reality (VR)</b> experience for your guests — at <b><u>zero cost and zero operational overhead from the hotel's end</u></b>. Guests can tour India's most revered cultural &amp; spiritual sites right from the comfort of your property. We are already live at <b>6+ premium hotels including Westin Rishikesh and Hyatt Regency Dehradun</b>.</p>
+
+<p>Imagine your guests undertaking the sacred <b>Char Dham yatra</b>, witnessing the iconic <b>Jagannath Rath Yatra</b>, or touring <b>Ayodhya and Ujjain</b> — all without the challenges of travel and crowds.</p>
+
+<p><b>Benefits for **[[Hotel Name]]**:</b></p>
+<ul>
+  <li><b>Unparalleled guest delight</b> — a deeply moving spiritual experience that becomes a stay highlight.</li>
+  <li><b>Unique amenity &amp; marketing tool</b> — differentiate your property with exclusive "Spiritual Stay" packages.</li>
+  <li><b>New revenue stream</b> — offered as a premium chargeable amenity through a revenue-share model.</li>
+  <li><b>Fully managed operations</b> — zero operational hassle for your team.</li>
+</ul>
+
+<p><b>Operational Plan:</b></p>
+<ul>
+  <li><b>Setup:</b> Minimalistic lobby setup with revolving stools, a co-branded standee, and an optional queue manager. Highly mobile — can be relocated within the property based on guest preference.</li>
+  <li><b>Technology:</b> Start with <b>2 VR devices</b>; scale on demand.</li>
+  <li><b>Operations:</b> We handle dedicated staffing, staff incentives, ticketing, technology maintenance, and content updates.</li>
+</ul>
+
+<p><b>Support Required from **[[Hotel Name]]**:</b></p>
+<ul>
+  <li>A dedicated corner in the lobby, close to reception</li>
+  <li>Standard power and Wi-Fi access</li>
+  <li>Guest billing routed through the hotel folio</li>
+  <li>In-room tent cards and standees in key high-traffic areas for guest visibility</li>
+  <li>Listing as an official hotel amenity</li>
+</ul>
+
+<p><b>Darshan Library</b> (7–14 mins, Hindi &amp; English):</p>
+<ul>
+  <li>Char Dham Yatra (Kedarnath, Badrinath, Gangotri, Yamunotri)</li>
+  <li>Ujjain Spiritual Tour</li>
+  <li>Ayodhya &amp; Deepotsav</li>
+  <li>Shri Jagannath Rath Yatra</li>
+</ul>
+`;
+
+const commercialV1 = `
+<p><b>Commercial Model:</b><br>
+A simple <b>revenue-share model</b> with zero cost and zero operations from your end — covering both show tickets and take-home cultural artifacts/merchandise. All pricing is decided mutually. Exact splits can be shared on request.</p>
+`;
+
+const commercialV2 = `
+<p><b>Commercial Model:</b> A simple <b>revenue-share model</b> — zero cost and zero operations from your end:</p>
+<ul>
+  <li><b>VR Show Tickets:</b> <b>75%</b> for Durlabh Darshan and <b>25%</b> for partner, calculated on gross sales.</li>
+  <li><b>Take-Home Kits &amp; Merchandise:</b> <b>85%</b> for Durlabh Darshan and <b>15%</b> for partner, calculated on gross sales (lower share owing to high manufacturing cost and low margins).</li>
+  <li><b>Pricing:</b> All pricing for tickets and kits will be decided mutually. Optimal price per show ranges between <b>7.5%–15% of room tariff</b>.</li>
+</ul>
+`;
+
+const closing = `
+<p>Our Durlabh Darshan Kendras are ranked the <b><u>#1 Thing to Do on TripAdvisor</u></b> in <a href="https://www.tripadvisor.in/Attraction_Review-g679024-d26772245-Reviews-VR_Bhasm_Aarti_Darshan_at_Ujjain-Ujjain_Ujjain_District_Madhya_Pradesh.html">Ujjain</a>, <a href="https://www.tripadvisor.in/Attraction_Review-g297685-d27790832-Reviews-Durlabh_Darshan_Kendra_Varanasi-Varanasi_Varanasi_District_Uttar_Pradesh.html">Varanasi</a>, <a href="https://www.tripadvisor.in/Attraction_Review-g1985445-d33404580-Reviews-Durlabh_Darshan_Kendra_Ayodhya-Ayodhya_Ayodhya_District_Uttar_Pradesh.html">Ayodhya</a>, and <a href="https://www.tripadvisor.in/Attraction_Review-g297621-d28655966-Reviews-Durlabh_Darshan_Kendra_At_Vaishno_Devi_Temple_Katra-Katra_Reasi_District_Jammu_J.html">Vaishno Devi</a> — we are confident this will be a strong value-add for your guests.</p>
+
+<p><b>Feedback videos:</b></p>
+<ul>
+  <li>Foreign travellers: <a href="https://drive.google.com/file/d/1qaWZ7n3lzX4Hd22qLSavNIOtS3rzZNpq/view?usp=sharing">drive.google.com/...</a></li>
+  <li>Varanasi: <a href="https://youtu.be/4GviNv4JzQ4?si=TICsSGWPfktIwA2P">youtu.be/4GviNv4JzQ4</a></li>
+  <li>Vaishno Devi: <a href="https://youtu.be/nD9nUQ96H24?si=JfuBc-ypUFZoTlGt">youtu.be/nD9nUQ96H24</a></li>
+  <li>Ayodhya: <a href="https://youtu.be/I-t50q-lowM?si=xxt8D30BxDGL8rvN">youtu.be/I-t50q-lowM</a></li>
+</ul>
+
+<p>Please let me know if you have any doubts or queries — happy to clarify.</p>
+`;
+
+const wrapper = (inner) => `<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #222; line-height: 1.55;">${inner}</div>`;
+
+const bodies = [
+  wrapper(opening + commercialV1 + closing),
+  wrapper(opening + commercialV2 + closing)
+];
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function copyHtmlToClipboard(html) {
+  // Modern API path
+  if (navigator.clipboard && window.ClipboardItem) {
+    try {
+      const blob = new Blob([html], { type: 'text/html' });
+      const plainBlob = new Blob([html.replace(/<[^>]+>/g, '')], { type: 'text/plain' });
+      const item = new ClipboardItem({ 'text/html': blob, 'text/plain': plainBlob });
+      return navigator.clipboard.write([item]);
+    } catch (e) { /* fall through */ }
+  }
+  // Legacy fallback — works on file:// in all browsers
+  return new Promise((resolve, reject) => {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    div.contentEditable = 'true';
+    div.style.position = 'fixed';
+    div.style.left = '-9999px';
+    document.body.appendChild(div);
+    const range = document.createRange();
+    range.selectNodeContents(div);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(div);
+    sel.removeAllRanges();
+    ok ? resolve() : reject();
+  });
+}
+
+async function copyAndOpen(idx) {
+  if (idx === 1) {
+    const ok = confirm(
+      '⚠ APPROVAL REQUIRED\n\n' +
+      'Version 2 includes exact commercial terms (75:25 / 85:15 splits).\n\n' +
+      'You may only send this if you have explicit approval from Aman Jain for this specific hotel.\n\n' +
+      'Click OK only if approval has been granted. Click Cancel otherwise.'
+    );
+    if (!ok) {
+      showToast('Send cancelled — approval not confirmed');
+      return;
+    }
+  }
+  try {
+    await copyHtmlToClipboard(bodies[idx]);
+    showToast('Body copied — paste (Cmd+V) into Gmail compose');
+  } catch (e) {
+    showToast('Copy failed — please copy from preview manually');
+    return;
+  }
+  const cc = 'aman@techxr.co,prashant@techxr.co';
+  const url = "https://mail.google.com/mail/?view=cm&fs=1&cc=" + encodeURIComponent(cc) +
+              "&su=" + encodeURIComponent(subject);
+  window.open(url, "_blank");
+}
+
+function showPreview(idx) {
+  document.getElementById('preview').innerHTML = bodies[idx];
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', Number(t.dataset.tab) === idx));
+}
+
+showPreview(0);
+</script>
+
+</body>
+</html>
